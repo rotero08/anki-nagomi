@@ -60,13 +60,16 @@ def run():
     go("deckBrowser", "tr.deck")
     hit = lambda where: js(mw.web, "[...document.querySelectorAll('tr.deck')].map(t=>{const r=t.getBoundingClientRect(),o=t.querySelector('.opts a').getBoundingClientRect(),"
                            f"e=document.elementFromPoint({where});return e&&e.closest('a')?.className||e?.closest('a')?.parentElement.className||'nothing'}}).join()")
-    wrong = []
+    wrong, hidden = [], []
     for design in n.styles.DESIGNS:
         n.change(dict(n.settings, design=design, theme=next(t for t in n.palettes.THEMES if t.startswith(design))))
+        if not js(mw.web, "[...document.querySelectorAll('tr.deck .gears')].every(g=>getComputedStyle(g).visibility=='visible'&&g.getBoundingClientRect().width>0)"):
+            hidden.append(design)
         for where, wanted in (("r.right-r.width*.35,r.top+r.height/2", "deck"), ("r.left+r.width*.4,r.top+3", "deck"), ("o.left+o.width/2,o.top+o.height/2", "opts")):
             if not all(wanted in one for one in hit(where).split(",")):
                 wrong.append((design, where, hit(where)))
     check("a click anywhere on a deck opens it", not wrong, wrong)
+    check("every deck shows the sign for its options", not hidden, hidden)
     n.change(dict(n.DEFAULTS))
     from aqt.qt import QEvent, QMouseEvent, QPointF, Qt
     x, y = js(mw.web, "(()=>{const r=document.querySelector('tr.deck').getBoundingClientRect();return [r.right-r.width*.35,r.top+r.height/2]})()")

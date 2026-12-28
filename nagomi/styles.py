@@ -46,7 +46,7 @@ tr:hover:not(.top-level-drag-row) td,.current td{background:none}
 .collapse{color:var(--fg-subtle);width:1.15em}
 .zero-count{color:var(--fg-faint)}
 .new-count,.learn-count,.review-count{font-weight:600}
-.gears{opacity:.45;padding:0;vertical-align:middle}
+.gears{visibility:visible!important;opacity:.45;padding:0;vertical-align:middle}
 .gears:hover{opacity:.9}
 #studiedToday{margin:1.8em 0 1.4em;color:var(--fg-subtle)}
 """
