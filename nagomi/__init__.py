@@ -80,7 +80,7 @@ def prepare(chosen):
     heads["card"] = f"<style id=nagomi data-only-colours>{cards}</style>"
     for kind, css in pages.items():
         heads[kind] = f"{heads[None]}<style id=nagomi-page data-kind={kind}>{css}</style>"
-    inject = f"""(()=>{{const all={json.dumps(everywhere)},cards={json.dumps(cards)},pages={json.dumps(pages)};
+    inject = f"""(()=>{{if(!document.head)return;const all={json.dumps(everywhere)},cards={json.dumps(cards)},pages={json.dumps(pages)};
 let s=document.getElementById("nagomi");if(!s){{s=document.createElement("style");s.id="nagomi";document.head.append(s)}}
 s.textContent="onlyColours" in s.dataset?cards:all;
 const p=document.getElementById("nagomi-page");if(p)p.textContent=pages[p.dataset.kind]}})()"""
@@ -124,6 +124,11 @@ def on_page(content, context):
 
 def on_own_page(web):
     web.eval(inject)
+    # Anki before 25 can say this before the page is there, and what is added then is lost. So once more when it has loaded.
+    if not getattr(web, "nagomi_waits", False):
+        web.nagomi_waits = True
+        page = web.page()
+        page.loadFinished.connect(lambda _: page.runJavaScript(inject))
 
 
 def on_style(style):

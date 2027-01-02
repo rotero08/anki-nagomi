@@ -18,7 +18,7 @@ With "Show the themes of all designs" any theme goes with any design.
 ## Install
 
 Download `nagomi.ankiaddon` from the [latest release](https://github.com/delfostdev/anki-nagomi/releases/latest) and open it: Anki asks once and
-installs it. You can also choose it under **Tools, Add-ons, Install from file**. Then restart Anki.
+installs it. You can also choose it under **Tools, Add-ons, Install from file**. Then restart Anki. It needs Anki 23.10 or newer.
 
 From the source: `./install.sh [Anki folder]`. Without a folder it is the usual one on Linux, `~/.local/share/Anki2`.
  Other add-ons that change the whole look (Anki Redesign, ReColor) have to be switched off.
